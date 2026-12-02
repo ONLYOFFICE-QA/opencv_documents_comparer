@@ -568,5 +568,19 @@
     "files": [
       "shadow_pers_leftbottom_28346x42520.hwp"
     ]
+  },
+  "85606": {
+    "link": "85606",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "ods-xlsx"
+    ],
+    "files": [
+      "tdf149502_HangOnDeletingSheet1.ods"
+    ]
   }
 }
