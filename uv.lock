@@ -1455,7 +1455,7 @@ wheels = [
 [[package]]
 name = "s3wrapper"
 version = "0.1.0"
-source = { git = "https://github.com/l8556/S3Wrapper.git?branch=master#e636ce293bbe808141f5a61ca536daf6f058e62d" }
+source = { git = "https://github.com/l8556/S3Wrapper.git?branch=master#22b6276dc198bcaea95cf11edb3821c739d859f4" }
 dependencies = [
     { name = "boto3" },
     { name = "rich" },
