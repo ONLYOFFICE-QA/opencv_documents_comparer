@@ -9,7 +9,6 @@ from s3wrapper import S3Wrapper
 
 class S3Uploader:
     _exceptions: list = ['.DS_Store']
-    _checked_dirs: dict = {}
 
     def __init__(
             self,
@@ -31,6 +30,7 @@ class S3Uploader:
         self.s3 = S3Wrapper(bucket_name=bucket_name, region=region)
         self.__all_s3_files = None
         self.__all_s3_files_lower = None
+        self._checked_dirs = {}
 
     @property
     def all_s3_files(self) -> list:
@@ -93,31 +93,38 @@ class S3Uploader:
         object_key = f"{s3_dir}/{file_name}"
         file_sha256 = File.get_sha256(file_path)
 
-        # Check if file already exists in S3
-        if object_key.lower() in self.all_s3_files_lower:
-            file_in_s3 = self.get_s3_file_path(object_key)
+        # A file with the same name is already in S3: skip it if the content is the same
+        file_in_s3 = self.get_s3_file_path(object_key) if object_key.lower() in self.all_s3_files_lower else None
+        if file_in_s3:
             s3_object_sha256 = self.s3.get_sha256(file_in_s3)
+            if s3_object_sha256 is None:
+                print(f"[bold red]|ERROR| Can't get SHA256 of [magenta]{file_in_s3}[/], {file_name} skipped")
+                return False
 
             if file_sha256 == s3_object_sha256:
                 self._print_file_exists(file_name, file_in_s3)
                 return False
 
-            self._print_file_conflict(file_name, file_in_s3, file_sha256, s3_object_sha256)
-            object_key = self._generate_unique_object_key(file_name, s3_dir)
-            print(f'[yellow]File {file_name} uploaded as: [magenta]{object_key}[/]')
-
-        # Check for duplicate hashes in S3
+        # The same content is already in S3 under another name
         if self.check_duplicates:
-            print(f"[green]|INFO| Checking for duplicate hashes in S3 directory: [magenta]{s3_dir}[/]")
-            s3_sha256_files = self._fetch_s3_files_sha256(s3_dir)
-            if file_sha256 in s3_sha256_files:
-                self._print_duplicate_hash(file_name, s3_sha256_files[file_sha256])
+            s3_files = self._fetch_s3_files_sha256(s3_dir).get(file_sha256)
+            if s3_files:
+                self._print_duplicate_hash(file_name, s3_files)
                 return False
 
-        # Upload the file
+        # Same name, different content: upload under a new name
+        if file_in_s3:
+            self._print_file_conflict(file_name, file_in_s3, file_sha256, s3_object_sha256)
+            object_key = self._generate_unique_object_key(file_name, s3_dir)
+
         self.s3.upload(file_path, object_key)
+        if file_in_s3:
+            print(f'[yellow]File {file_name} uploaded as: [magenta]{object_key}[/]')
+
         self.extend_all_s3_files([object_key])
         self.extend_all_s3_files_lower([object_key])
+        if s3_dir in self._checked_dirs:
+            self._checked_dirs[s3_dir].setdefault(file_sha256, []).append(object_key)
         return True
 
     def _generate_unique_object_key(self, file_name: str, s3_dir: str) -> str:
@@ -209,13 +216,12 @@ class S3Uploader:
         :param s3_dir: The directory in the S3 bucket to fetch SHA256 hashes from.
         :return: A dictionary mapping SHA256 hashes to lists of object keys.
         """
-        if s3_dir in self._checked_dirs:
-            return self._checked_dirs[s3_dir]
-
-        print(f"[green]|INFO| Fetching SHA256 hashes from S3 directory: [magenta]{s3_dir}[/]")
-        sha256_data = self._get_objects_sha256([file for file in self.all_s3_files if file.startswith(s3_dir)])
-        self._checked_dirs[s3_dir] = sha256_data
-        return sha256_data
+        if s3_dir not in self._checked_dirs:
+            print(f"[green]|INFO| Fetching SHA256 hashes from S3 directory: [magenta]{s3_dir}[/]")
+            prefix = f"{s3_dir}/"
+            object_keys = [key for key in self.all_s3_files if key.lower().startswith(prefix)]
+            self._checked_dirs[s3_dir] = self._get_objects_sha256(object_keys)
+        return self._checked_dirs[s3_dir]
 
     def _get_objects_sha256(self, object_keys: list) -> dict:
         """
@@ -224,16 +230,21 @@ class S3Uploader:
         :param object_keys: A list of object keys to fetch SHA256 hashes for.
         :return: A dictionary mapping SHA256 hashes to lists of object keys.
         """
-        sha256_results = {}
+        sha256_results, failed = {}, []
 
         def process_object(object_key: str) -> None:
             sha256 = self.s3.get_sha256(object_key)
-            sha256_results.setdefault(sha256, []).append(object_key)
+            if sha256 is None:
+                failed.append(object_key)
+            else:
+                sha256_results.setdefault(sha256, []).append(object_key)
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=self.cores) as executor:
             futures = [executor.submit(process_object, object_key) for object_key in object_keys]
             self._handle_futures(futures)
 
+        if failed:
+            print(f"[bold red]|ERROR| Can't get SHA256, not checked for duplicates: [magenta]{failed}[/]")
         return sha256_results
 
     @staticmethod
