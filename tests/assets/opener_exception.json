@@ -644,5 +644,21 @@
       "irr.fods",
       "xirr.fods"
     ]
+  },
+  "85613": {
+    "link": "85613",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "ods-xlsx"
+    ],
+    "files": [
+      "tdf105412.ods",
+      "tdf86166.ods",
+      "tdf90694.ods"
+    ]
   }
 }
