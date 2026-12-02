@@ -623,5 +623,26 @@
       "tdf108654.ods",
       "tdf134161.ods"
     ]
+  },
+  "85610": {
+    "link": "85610",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "ods-xlsx",
+      "fods-xlsx"
+    ],
+    "files": [
+      "ref_operators.ods",
+      "reference-union.fods",
+      "reference_operators.fods",
+      "countblank.fods",
+      "devsq.fods",
+      "irr.fods",
+      "xirr.fods"
+    ]
   }
 }
