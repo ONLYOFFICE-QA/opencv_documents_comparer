@@ -580,7 +580,10 @@
       "ods-xlsx"
     ],
     "files": [
-      "tdf149502_HangOnDeletingSheet1.ods"
+      "tdf149502_HangOnDeletingSheet1.ods",
+      "tdf167859.ods",
+      "ser_labels.ods",
+      "many_charts.ods"
     ]
   }
 }
