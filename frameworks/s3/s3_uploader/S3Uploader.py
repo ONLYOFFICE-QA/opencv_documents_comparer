@@ -211,15 +211,18 @@ class S3Uploader:
 
     def _fetch_s3_files_sha256(self, s3_dir: str) -> dict:
         """
-        Fetch SHA256 hashes for files in a specific S3 directory.
+        Fetch SHA256 hashes of the objects in an S3 directory or with its extension in other directories.
 
-        :param s3_dir: The directory in the S3 bucket to fetch SHA256 hashes from.
+        :param s3_dir: The directory in the S3 bucket, named after the file extension.
         :return: A dictionary mapping SHA256 hashes to lists of object keys.
         """
         if s3_dir not in self._checked_dirs:
             print(f"[green]|INFO| Fetching SHA256 hashes from S3 directory: [magenta]{s3_dir}[/]")
             prefix = f"{s3_dir}/"
-            object_keys = [key for key in self.all_s3_files if key.lower().startswith(prefix)]
+            object_keys = [
+                key for key in self.all_s3_files
+                if key.lower().startswith(prefix) or splitext(key)[1][1:].lower() == s3_dir
+            ]
             self._checked_dirs[s3_dir] = self._get_objects_sha256(object_keys)
         return self._checked_dirs[s3_dir]
 
