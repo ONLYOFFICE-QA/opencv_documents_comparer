@@ -594,10 +594,38 @@
       "t-format"
     ],
     "directions": [
-      "ods-xlsx"
+      "ods-xlsx",
+      "fods-xlsx"
     ],
     "files": [
-      "tdf163341.ods"
+      "tdf163341.ods",
+      "ConstrainedLinear.fods",
+      "DdePoke.fods",
+      "DynamicArraySpill.fods",
+      "OnTime.fods",
+      "ResourceDepletion.fods",
+      "application-basic-function.fods",
+      "bullet-image-link.fods",
+      "correlation-circle.fods",
+      "dbimportrefresh.fods",
+      "draw-image-link.fods",
+      "draw-object-link.fods",
+      "form-image-link.fods",
+      "hiddenSheetsWithPrintRange.fods",
+      "invalidation-loop.fods",
+      "lostRowStyle.fods",
+      "mappinggate.fods",
+      "page-background-link.fods",
+      "protection-key1.fods",
+      "protection-key2.fods",
+      "protection-key3.fods",
+      "protection-key4.fods",
+      "protection-key5.fods",
+      "reference-union.fods",
+      "shape-background-link.fods",
+      "tdf144758-dbdata-no-orientation.fods",
+      "tdf156268.fods",
+      "tdf159412.fods"
     ]
   },
   "85608": {
@@ -608,7 +636,8 @@
       "t-format"
     ],
     "directions": [
-      "ods-xlsx"
+      "ods-xlsx",
+      "fods-xlsx"
     ],
     "files": [
       "fdo64229b.ods",
@@ -621,7 +650,8 @@
       "tdf124829.ods",
       "fdo67682-2.ods",
       "tdf108654.ods",
-      "tdf134161.ods"
+      "tdf134161.ods",
+      "lookup_target.fods"
     ]
   },
   "85610": {
