@@ -418,11 +418,24 @@
       "t-format"
     ],
     "directions": [
-      "ods-xlsx"
+      "ods-xlsx",
+      "fods-xlsx"
     ],
     "files": [
       "ColorWheel_14APR2014.ods",
-      "Pricing 2012 J4.ods"
+      "Pricing 2012 J4.ods",
+      "floor.ods",
+      "ceiling-floor.ods",
+      "Ceil.ods",
+      "BetaDist.ods",
+      "LogNormDist.ods",
+      "matrix.ods",
+      "tdf170565_empty_functions.ods",
+      "tdf167988.ods",
+      "round.fods",
+      "rounddown.fods",
+      "roundup.fods",
+      "if.fods"
     ]
   },
   "74485": {
