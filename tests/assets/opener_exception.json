@@ -962,5 +962,19 @@
       "BOA PARA ESTUDAR - JOGAR LOTOFACIL minha predileta 1.xlsb",
       "conv_a4b39a91_e664_47de_7a7f59227b75_bfa8_png.xlsb"
     ]
+  },
+  "85702": {
+    "link": "85702",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "xls-xlsx"
+    ],
+    "files": [
+      "ConditionalFormattingSamples.xls"
+    ]
   }
 }
