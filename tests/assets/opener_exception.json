@@ -785,5 +785,68 @@
       "tdf124815.ods",
       "tdf88792.ods"
     ]
+  },
+  "85689": {
+    "link": "85689",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odp-pptx"
+    ],
+    "files": [
+      "AdditionalDot.odp"
+    ]
+  },
+  "85690": {
+    "link": "85690",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "docx-odt"
+    ],
+    "files": [
+      "Согласие на обработку Исходный.docx"
+    ]
+  },
+  "85692": {
+    "link": "85692",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odg-pptx"
+    ],
+    "files": [
+      "SmartArt.odg"
+    ]
+  },
+  "85693": {
+    "link": "85693",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "txt-docx"
+    ],
+    "files": [
+      "QY10.txt",
+      "2002-a-1622(DOS).txt",
+      "4_STRUCT.txt",
+      "NORT02.txt",
+      "OPTIMIZE.txt",
+      "ASM.txt",
+      "ASSEMBLE.txt",
+      "NORT05.txt"
+    ]
   }
 }
