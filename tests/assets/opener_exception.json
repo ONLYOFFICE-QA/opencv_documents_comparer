@@ -785,5 +785,33 @@
       "tdf124815.ods",
       "tdf88792.ods"
     ]
+  },
+  "85689": {
+    "link": "85689",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odp-pptx"
+    ],
+    "files": [
+      "AdditionalDot.odp"
+    ]
+  },
+  "85690": {
+    "link": "85690",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "docx-odt"
+    ],
+    "files": [
+      "Согласие на обработку Исходный.docx"
+    ]
   }
 }
