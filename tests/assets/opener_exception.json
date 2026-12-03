@@ -813,5 +813,19 @@
     "files": [
       "Согласие на обработку Исходный.docx"
     ]
+  },
+  "85692": {
+    "link": "85692",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odg-pptx"
+    ],
+    "files": [
+      "SmartArt.odg"
+    ]
   }
 }
