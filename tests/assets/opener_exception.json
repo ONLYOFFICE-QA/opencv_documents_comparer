@@ -918,5 +918,19 @@
       "3-2009.pdf",
       "bankenstatistik102006.pdf"
     ]
+  },
+  "85699": {
+    "link": "85699",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "ods-xls"
+    ],
+    "files": [
+      "controle de saidas estoque.ods"
+    ]
   }
 }
