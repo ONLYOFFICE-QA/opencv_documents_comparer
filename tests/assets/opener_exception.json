@@ -946,5 +946,21 @@
     "files": [
       "icc prova.ods"
     ]
+  },
+  "85701": {
+    "link": "85701",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "xlsb-xls"
+    ],
+    "files": [
+      "Controle horario de estudo.xlsb",
+      "BOA PARA ESTUDAR - JOGAR LOTOFACIL minha predileta 1.xlsb",
+      "conv_a4b39a91_e664_47de_7a7f59227b75_bfa8_png.xlsb"
+    ]
   }
 }
