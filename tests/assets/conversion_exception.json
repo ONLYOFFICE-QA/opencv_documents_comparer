@@ -505,7 +505,9 @@
       "fods-xlsb"
     ],
     "files": [
-      "devsq.fods"
+      "devsq.fods",
+      "let.fods",
+      "median.fods"
     ]
   }
 }
