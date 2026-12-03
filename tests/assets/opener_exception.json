@@ -897,5 +897,26 @@
       "tdf101122_noFillForCustomShape.odt",
       "fdo87448.odt"
     ]
+  },
+  "85698": {
+    "link": "85698",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "pdf-docx"
+    ],
+    "files": [
+      "dailymenu.pdf",
+      "akhmatova_chetki.pdf",
+      "pavlenkov_021_vinci.pdf",
+      "ag-report-to-president06012008.pdf",
+      "1-2010.pdf",
+      "Cromo 124-234.pdf",
+      "3-2009.pdf",
+      "bankenstatistik102006.pdf"
+    ]
   }
 }
