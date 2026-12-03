@@ -523,7 +523,8 @@
       "t-format"
     ],
     "directions": [
-      "xlsx-xls"
+      "xlsx-xls",
+      "xlsb-xls"
     ],
     "files": [
       "1-56-.xlsx",
@@ -532,7 +533,8 @@
       "_1.xlsx",
       "Book 50.xlsx",
       "Book 76.xlsx",
-      "testSt2.xlsx"
+      "testSt2.xlsx",
+      "conv_69e0e584_850a_48ea_b05e_efad762a42d6_260.xlsb"
     ]
   },
   "84344": {
