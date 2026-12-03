@@ -932,5 +932,19 @@
     "files": [
       "controle de saidas estoque.ods"
     ]
+  },
+  "85700": {
+    "link": "85700",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "ods-xls"
+    ],
+    "files": [
+      "icc prova.ods"
+    ]
   }
 }
