@@ -827,5 +827,26 @@
     "files": [
       "SmartArt.odg"
     ]
+  },
+  "85693": {
+    "link": "85693",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "txt-docx"
+    ],
+    "files": [
+      "QY10.txt",
+      "2002-a-1622(DOS).txt",
+      "4_STRUCT.txt",
+      "NORT02.txt",
+      "OPTIMIZE.txt",
+      "ASM.txt",
+      "ASSEMBLE.txt",
+      "NORT05.txt"
+    ]
   }
 }
