@@ -852,5 +852,50 @@
       "ASSEMBLE.txt",
       "NORT05.txt"
     ]
+  },
+  "85697": {
+    "link": "85697",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "HTMLImage.odt",
+      "image.odt",
+      "URLs.odt",
+      "link-invalid.odt",
+      "popup-api.odt",
+      "popup-media.odt",
+      "testODTEmbeddedImageLink.odt",
+      "tdf127362.odt",
+      "D.10b.2.1.odt",
+      "Download_2_4_1.odt",
+      "Validation_Writer-OLE-created-with-3.3.4.ods.odt",
+      "choveret-maaseh.odt",
+      "cp1000068.odt",
+      "erasmus_aitisi.odt",
+      "fwunixref_ja.odt",
+      "regisztracio-pizzza.odt",
+      "リフォーム.odt"
+    ]
+  },
+  "85696": {
+    "link": "85696",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "tdf101122_noFillForCustomShape.odt",
+      "fdo87448.odt"
+    ]
   }
 }
