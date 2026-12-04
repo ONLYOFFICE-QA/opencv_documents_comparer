@@ -1075,5 +1075,19 @@
     "files": [
       "tdf170438_dropdown.odt"
     ]
+  },
+  "85747": {
+    "link": "85747",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "tdf157482.odt"
+    ]
   }
 }
