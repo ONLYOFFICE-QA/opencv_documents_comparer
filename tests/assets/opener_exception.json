@@ -1061,5 +1061,19 @@
     "files": [
       "tdf170389_manyTabstops.odt"
     ]
+  },
+  "85746": {
+    "link": "85746",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "tdf170438_dropdown.odt"
+    ]
   }
 }
