@@ -1005,5 +1005,19 @@
     "files": [
       "Sample VRT ODG (1).odg"
     ]
+  },
+  "85737": {
+    "link": "85737",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "tdf130685.odt"
+    ]
   }
 }
