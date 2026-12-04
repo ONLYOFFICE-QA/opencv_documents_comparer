@@ -976,5 +976,147 @@
     "files": [
       "ConditionalFormattingSamples.xls"
     ]
+  },
+  "85731": {
+    "link": "85731",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odg-odp"
+    ],
+    "files": [
+      "BNF2011-220pages.odg",
+      "Sample VRT ODG (1).odg"
+    ]
+  },
+  "85735": {
+    "link": "85735",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odg-odp"
+    ],
+    "files": [
+      "Sample VRT ODG (1).odg"
+    ]
+  },
+  "85737": {
+    "link": "85737",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "tdf130685.odt"
+    ]
+  },
+  "85739": {
+    "link": "85739",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "tdf46441-2.odt"
+    ]
+  },
+  "85742": {
+    "link": "85742",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "i23357.odt"
+    ]
+  },
+  "85743": {
+    "link": "85743",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "tdf170389_manyTabstops.odt"
+    ]
+  },
+  "85746": {
+    "link": "85746",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "tdf170438_dropdown.odt"
+    ]
+  },
+  "85747": {
+    "link": "85747",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "tdf157482.odt"
+    ]
+  },
+  "85751": {
+    "link": "85751",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "xlsx-xls"
+    ],
+    "files": [
+      "20.03.2016-20.04.2016_detalizaciya_9063493071.xlsx",
+      "conv_4RXcgUgM_dcZGoe1Vmk__.xlsx"
+    ]
+  },
+  "85754": {
+    "link": "85754",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "xlsb-xlsx"
+    ],
+    "files": [
+      "Планировщик_АПРЕЛЬ (1).xlsb"
+    ]
   }
 }
