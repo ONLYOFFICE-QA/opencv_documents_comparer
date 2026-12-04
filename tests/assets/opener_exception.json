@@ -1047,5 +1047,19 @@
     "files": [
       "i23357.odt"
     ]
+  },
+  "85743": {
+    "link": "85743",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "tdf170389_manyTabstops.odt"
+    ]
   }
 }
