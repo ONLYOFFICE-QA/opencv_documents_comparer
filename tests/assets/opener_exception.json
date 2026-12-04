@@ -1019,5 +1019,19 @@
     "files": [
       "tdf130685.odt"
     ]
+  },
+  "85739": {
+    "link": "85739",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "tdf46441-2.odt"
+    ]
   }
 }
