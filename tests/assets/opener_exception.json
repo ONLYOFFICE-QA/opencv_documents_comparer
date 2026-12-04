@@ -1033,5 +1033,19 @@
     "files": [
       "tdf46441-2.odt"
     ]
+  },
+  "85742": {
+    "link": "85742",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "i23357.odt"
+    ]
   }
 }
