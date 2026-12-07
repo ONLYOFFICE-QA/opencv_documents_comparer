@@ -586,23 +586,6 @@
       "shadow_pers_leftbottom_28346x42520.hwp"
     ]
   },
-  "85606": {
-    "link": "85606",
-    "description": "",
-    "mode": [
-      "Default",
-      "t-format"
-    ],
-    "directions": [
-      "ods-xlsx"
-    ],
-    "files": [
-      "tdf149502_HangOnDeletingSheet1.ods",
-      "tdf167859.ods",
-      "ser_labels.ods",
-      "many_charts.ods"
-    ]
-  },
   "85607": {
     "link": "85607",
     "description": "",
@@ -1117,6 +1100,22 @@
     ],
     "files": [
       "Планировщик_АПРЕЛЬ (1).xlsb"
+    ]
+  },
+  "85827": {
+    "link": "85827",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "ods-xlsx"
+    ],
+    "files": [
+      "tdf167859.ods",
+      "ser_labels.ods",
+      "many_charts.ods"
     ]
   }
 }
