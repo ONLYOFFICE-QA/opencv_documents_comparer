@@ -621,72 +621,6 @@
       "SmartArt.odg"
     ]
   },
-  "85697": {
-    "link": "85697",
-    "description": "",
-    "mode": [
-      "Default",
-      "t-format"
-    ],
-    "directions": [
-      "odt-docx"
-    ],
-    "files": [
-      "HTMLImage.odt",
-      "image.odt",
-      "URLs.odt",
-      "link-invalid.odt",
-      "popup-api.odt",
-      "popup-media.odt",
-      "testODTEmbeddedImageLink.odt",
-      "tdf127362.odt",
-      "D.10b.2.1.odt",
-      "Download_2_4_1.odt",
-      "Validation_Writer-OLE-created-with-3.3.4.ods.odt",
-      "choveret-maaseh.odt",
-      "cp1000068.odt",
-      "erasmus_aitisi.odt",
-      "fwunixref_ja.odt",
-      "regisztracio-pizzza.odt",
-      "リフォーム.odt"
-    ]
-  },
-  "85696": {
-    "link": "85696",
-    "description": "",
-    "mode": [
-      "Default",
-      "t-format"
-    ],
-    "directions": [
-      "odt-docx"
-    ],
-    "files": [
-      "tdf101122_noFillForCustomShape.odt",
-      "fdo87448.odt"
-    ]
-  },
-  "85698": {
-    "link": "85698",
-    "description": "",
-    "mode": [
-      "Default",
-      "t-format"
-    ],
-    "directions": [
-      "pdf-docx"
-    ],
-    "files": [
-      "dailymenu.pdf",
-      "akhmatova_chetki.pdf",
-      "pavlenkov_021_vinci.pdf",
-      "ag-report-to-president06012008.pdf",
-      "1-2010.pdf",
-      "Cromo 124-234.pdf",
-      "3-2009.pdf",
-      "bankenstatistik102006.pdf"
-    ]
-  },
   "85699": {
     "link": "85699",
     "description": "",
@@ -855,22 +789,6 @@
     ],
     "files": [
       "Планировщик_АПРЕЛЬ (1).xlsb"
-    ]
-  },
-  "85827": {
-    "link": "85827",
-    "description": "",
-    "mode": [
-      "Default",
-      "t-format"
-    ],
-    "directions": [
-      "ods-xlsx"
-    ],
-    "files": [
-      "tdf167859.ods",
-      "ser_labels.ods",
-      "many_charts.ods"
     ]
   }
 }
