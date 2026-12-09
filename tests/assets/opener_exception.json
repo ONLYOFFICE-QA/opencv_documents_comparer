@@ -790,5 +790,138 @@
     "files": [
       "Планировщик_АПРЕЛЬ (1).xlsb"
     ]
+  },
+  "85935": {
+    "link": "85935",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "tdf132160.odt",
+      "tdf132911.odt"
+    ]
+  },
+  "85936": {
+    "link": "85936",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "fdo66304-1.odt",
+      "tdf130680.odt"
+    ]
+  },
+  "85937": {
+    "link": "85937",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "tdf132944.odt",
+      "ooo95711-1.odt"
+    ]
+  },
+  "85938": {
+    "link": "85938",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "tdf142694-1.odt",
+      "fdo114306_2.odt"
+    ]
+  },
+  "85939": {
+    "link": "85939",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "tdf171360_unique_props.odt"
+    ]
+  },
+  "85940": {
+    "link": "85940",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "ooo96040-2.odt"
+    ]
+  },
+  "85941": {
+    "link": "85941",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "tdf107684.odt"
+    ]
+  },
+  "85942": {
+    "link": "85942",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "xlsx-xls"
+    ],
+    "files": [
+      "gr .xlsx"
+    ]
+  },
+  "85943": {
+    "link": "85943",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "xlsm-xlsx"
+    ],
+    "files": [
+      "xlmmacro.xlsm",
+      "64420.xlsm",
+      "tdf111974.xlsm",
+      "conv_1247706424_1025.xlsm"
+    ]
   }
 }
