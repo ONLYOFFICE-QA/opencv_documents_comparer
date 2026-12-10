@@ -547,5 +547,19 @@
       "e_oigus_karuslooma_pidamise_tingimused.rtf",
       "jobappl-ompc.rtf"
     ]
+  },
+  "85990": {
+    "link": "85990",
+    "description": "",
+    "os": [
+      "linux",
+      "mac"
+    ],
+    "directions": [
+      "epub-fb2"
+    ],
+    "files": [
+      "Princess_Silver_Tears_and_One_Feather.epub"
+    ]
   }
 }
