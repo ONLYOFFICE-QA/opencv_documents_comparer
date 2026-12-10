@@ -517,5 +517,35 @@
       "testMultipleSheets.numbers",
       "open office.sxc"
     ]
+  },
+  "85989": {
+    "link": "85989",
+    "description": "",
+    "os": [
+      "linux",
+      "mac"
+    ],
+    "directions": [
+      "rtf-docx",
+      "rtf-docm",
+      "rtf-docxf",
+      "rtf-dotm",
+      "rtf-dotx",
+      "rtf-doct",
+      "rtf-odt",
+      "rtf-ott",
+      "rtf-epub",
+      "rtf-fb2",
+      "rtf-html",
+      "rtf-md",
+      "rtf-txt",
+      "rtf-pdf",
+      "rtf-png",
+      "rtf-jpg"
+    ],
+    "files": [
+      "e_oigus_karuslooma_pidamise_tingimused.rtf",
+      "jobappl-ompc.rtf"
+    ]
   }
 }
