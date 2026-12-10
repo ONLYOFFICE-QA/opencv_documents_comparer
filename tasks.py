@@ -81,6 +81,11 @@ def conversion_test(
     start_time = time.perf_counter()
     report = conversion.from_files_list(files_list) if files_list else conversion.run()
 
+    if report is None or not exists(report):
+        conversion.delete_tmp_reports()
+        print(f"[red]|WARNING| Report not exists, report value = {report}")
+        return Telegram().send_message(f"Report not exists, report value = {report}")
+
     if check_error and HostInfo().is_windows:
         _error_handler = ErrorHandler(conversion, report)
         _error_handler.handle_errors()
@@ -89,11 +94,8 @@ def conversion_test(
 
     results_msg = conversion.info.get_conversion_results_msg(str(version), execution_time)
 
-    if report is not None and exists(report):
-        conversion.report.handler(report_path=report, tg_msg=results_msg if telegram else None)
-    else:
-        print(f"[red]|WARNING| Report not exists, report value = {report}")
-        return Telegram().send_message(f"Report not exists, report value = {report}")
+    conversion.report.handler(report_path=report, tg_msg=results_msg if telegram else None)
+    conversion.delete_tmp_reports()
 
 
 @task
@@ -133,6 +135,7 @@ def make_files(
 
     tg_msg = conversion.info.get_make_files_result_msg(version=version, t_format=t_format) if telegram else None
     conversion.report.handler(report, tg_msg=tg_msg) if report else print("[red] Report not exists")
+    conversion.delete_tmp_reports()
     print(f"[bold red]\n{'-' * 90}\n|INFO| x2t version: {X2t.version(conversion.config.core_dir)}\n{'-' * 90}")
 
 

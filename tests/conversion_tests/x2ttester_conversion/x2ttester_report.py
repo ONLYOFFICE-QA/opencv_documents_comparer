@@ -143,13 +143,13 @@ class X2ttesterReport(Report):
 
     def _rename_report_for_tg(self, report_path: str, new_name: str) -> str:
         """
-        Renames the report for Telegram by copying it to a temporary directory.
+        Renames the report for Telegram by copying it to the run's tmp reports folder, deleted after the run.
 
         :param report_path: Original path to the report.
         :param new_name: New name for the report.
         :return: Path to the renamed report.
         """
-        new_path = join(self.config.tmp_dir, new_name)
+        new_path = join(self.config.tmp_reports_dir, new_name)
         File.delete(new_path, stdout=False, stderr=False)
         File.copy(report_path, new_path, stdout=False)
         return new_path

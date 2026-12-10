@@ -58,6 +58,12 @@ class X2tTesterConversion:
 
         return self.report.merge_reports(reports)
 
+    def delete_tmp_reports(self) -> None:
+        """
+        Deletes the run's raw x2ttester reports, call it after the report is processed.
+        """
+        Dir.delete(self.config.tmp_reports_dir, stderr=False)
+
     def get_quick_check_files(self) -> list:
         return sum([array for _, array in File.read_json(self.QUICK_CHECK_FILES_PATH).items()], [])
 
