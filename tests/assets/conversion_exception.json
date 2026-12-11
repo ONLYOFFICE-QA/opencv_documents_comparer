@@ -235,20 +235,6 @@
       "rank_prf-09.xlsb"
     ]
   },
-  "68589": {
-    "link": "68589",
-    "description": "",
-    "os": [],
-    "directions": [
-      "xlsx-png",
-      "xlsx-jpg",
-      "xlsx-pdf"
-    ],
-    "files": [
-      "Aanvalsplanner_v.2.2.xlsx",
-      "Aanvalsplanner_v.2.2.xlst"
-    ]
-  },
   "69028": {
     "link": "69028",
     "description": "",
@@ -483,41 +469,6 @@
       "huge_sheet.xlsb"
     ]
   },
-  "85934": {
-    "link": "85934",
-    "description": "",
-    "os": [
-      "linux",
-      "mac"
-    ],
-    "directions": [
-      "xlsx-xls"
-    ],
-    "files": [
-      "-1-1-1.xlsx"
-    ]
-  },
-  "85958": {
-    "link": "85958",
-    "description": "",
-    "os": [
-      "linux",
-      "mac"
-    ],
-    "directions": [
-      "ods-xlsb",
-      "numbers-xlsb",
-      "sxc-xlsb"
-    ],
-    "files": [
-      "Spread Calculator.ods",
-      "Stock Chart 4.ods",
-      "tabelle us-trade-balance1960-2008.ods",
-      "conv_1788414415_1025.ods",
-      "testMultipleSheets.numbers",
-      "open office.sxc"
-    ]
-  },
   "85989": {
     "link": "85989",
     "description": "",
@@ -546,20 +497,6 @@
     "files": [
       "e_oigus_karuslooma_pidamise_tingimused.rtf",
       "jobappl-ompc.rtf"
-    ]
-  },
-  "85990": {
-    "link": "85990",
-    "description": "",
-    "os": [
-      "linux",
-      "mac"
-    ],
-    "directions": [
-      "epub-fb2"
-    ],
-    "files": [
-      "Princess_Silver_Tears_and_One_Feather.epub"
     ]
   }
 }
