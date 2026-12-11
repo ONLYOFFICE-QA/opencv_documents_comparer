@@ -496,5 +496,70 @@
     "files": [
       "-1-1-1.xlsx"
     ]
+  },
+  "85958": {
+    "link": "85958",
+    "description": "",
+    "os": [
+      "linux",
+      "mac"
+    ],
+    "directions": [
+      "ods-xlsb",
+      "numbers-xlsb",
+      "sxc-xlsb"
+    ],
+    "files": [
+      "Spread Calculator.ods",
+      "Stock Chart 4.ods",
+      "tabelle us-trade-balance1960-2008.ods",
+      "conv_1788414415_1025.ods",
+      "testMultipleSheets.numbers",
+      "open office.sxc"
+    ]
+  },
+  "85989": {
+    "link": "85989",
+    "description": "",
+    "os": [
+      "linux",
+      "mac"
+    ],
+    "directions": [
+      "rtf-docx",
+      "rtf-docm",
+      "rtf-docxf",
+      "rtf-dotm",
+      "rtf-dotx",
+      "rtf-doct",
+      "rtf-odt",
+      "rtf-ott",
+      "rtf-epub",
+      "rtf-fb2",
+      "rtf-html",
+      "rtf-md",
+      "rtf-txt",
+      "rtf-pdf",
+      "rtf-png",
+      "rtf-jpg"
+    ],
+    "files": [
+      "e_oigus_karuslooma_pidamise_tingimused.rtf",
+      "jobappl-ompc.rtf"
+    ]
+  },
+  "85990": {
+    "link": "85990",
+    "description": "",
+    "os": [
+      "linux",
+      "mac"
+    ],
+    "directions": [
+      "epub-fb2"
+    ],
+    "files": [
+      "Princess_Silver_Tears_and_One_Feather.epub"
+    ]
   }
 }
