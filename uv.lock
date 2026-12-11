@@ -439,7 +439,7 @@ wheels = [
 [[package]]
 name = "host-tools"
 version = "2.5"
-source = { git = "https://github.com/l8556/host_tools.git?branch=master#77a7bc57bafdb019f179f235314f2ee0367822b8" }
+source = { git = "https://github.com/l8556/host_tools.git?branch=master#5efbe7be9d40fc18a7f4a10441b50e8d740a228b" }
 dependencies = [
     { name = "distro" },
     { name = "py7zr" },
@@ -1475,7 +1475,7 @@ wheels = [
 [[package]]
 name = "s3wrapper"
 version = "0.1.0"
-source = { git = "https://github.com/l8556/S3Wrapper.git?branch=master#aacd4e9212558556d3e04add1b6823ef07c243d4" }
+source = { git = "https://github.com/l8556/S3Wrapper.git?branch=master#6dcc9e0b17acdb205adc280d78cf6fb9798d9ab2" }
 dependencies = [
     { name = "boto3" },
     { name = "rich" },
