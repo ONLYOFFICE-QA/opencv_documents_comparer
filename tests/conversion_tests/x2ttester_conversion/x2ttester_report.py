@@ -64,12 +64,15 @@ class X2ttesterReport(Report):
 
     def merge_reports(self, x2ttester_report: list) -> str | None:
         """
-        Merges multiple X2T tester reports into a single report.
+        Merges multiple X2T tester reports into a single raw report in the run's tmp reports folder.
 
         :param x2ttester_report: List of reports to merge.
         :return: The path to the merged report or None if merging fails.
         """
-        return self.merge(list(filter(lambda x: x is not None, x2ttester_report)), self.path())
+        return self.merge(
+            list(filter(lambda x: x is not None, x2ttester_report)),
+            self.config.get_tmp_report_path()
+        )
 
     @staticmethod
     def _print_results(df, errors: list, passed_num: int | str, report_path: str) -> None:
@@ -106,13 +109,19 @@ class X2ttesterReport(Report):
 
         # With errors_only disabled x2ttester reports every conversion: keep only failures in the errors report
         # and send all rows as a separate compressed full report.
+        # Both are saved next to each other under one name: the raw report lives in tmp reports, deleted after the run.
+        report_name = splitext(self.path())[0]
         errors_df = df if self.config.errors_only else self._failed_conversions(df).reset_index(drop=True)
-        full_report = report_path if self.config.errors_only else self._full_report(df)
+        if self.config.errors_only:
+            full_report = f"{report_name}_full.csv"
+            File.copy(report_path, full_report, stdout=False)
+        else:
+            full_report = self._full_report(df, report_name)
 
         self._add_to_end(errors_df, 'BugInfo', f"Errors: {errors_list}")
         self._add_to_end(errors_df, 'BugInfo', f"Passed: {passed_num}")
 
-        processed_report = self.save_csv(errors_df, self.path())
+        processed_report = self.save_csv(errors_df, f"{report_name}.csv")
         self._print_results(errors_df, errors_list, passed_num, report_path)
 
         if tg_msg:
@@ -127,15 +136,16 @@ class X2ttesterReport(Report):
                 f"{tg_msg}\n\nStatus: `{'Some files have errors' if errors_list else 'All tests passed'}`"
             )
 
-    def _full_report(self, df) -> str:
+    def _full_report(self, df, report_name: str) -> str:
         """
         Saves all conversions (without the parameters xml from the Log column) and compresses the report:
         a full run has hundreds of thousands of rows, too big for a Telegram document as plain csv.
 
         :param df: DataFrame with all conversions.
+        :param report_name: Path of the processed report without extension.
         :return: Path to the zip archive with the full report.
         """
-        csv_path = self.save_csv(df, f"{splitext(self.path())[0]}_full.csv")
+        csv_path = self.save_csv(df, f"{report_name}_full.csv")
         zip_path = f"{splitext(csv_path)[0]}.zip"
         with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as archive:
             archive.write(csv_path, f"{self.config.x2t_version}_full.csv")
@@ -143,13 +153,13 @@ class X2ttesterReport(Report):
 
     def _rename_report_for_tg(self, report_path: str, new_name: str) -> str:
         """
-        Renames the report for Telegram by copying it to a temporary directory.
+        Renames the report for Telegram by copying it to the run's tmp reports folder, deleted after the run.
 
         :param report_path: Original path to the report.
         :param new_name: New name for the report.
         :return: Path to the renamed report.
         """
-        new_path = join(self.config.tmp_dir, new_name)
+        new_path = join(self.config.tmp_reports_dir, new_name)
         File.delete(new_path, stdout=False, stderr=False)
         File.copy(report_path, new_path, stdout=False)
         return new_path
