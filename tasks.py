@@ -129,6 +129,7 @@ def make_files(
     report = conversion.run(results_path=True) if direction else conversion.from_extension_json()
 
     if full and not t_format:
+        conversion.report.handler(report) if report else print("[red] Report not exists")
         conversion.config.trough_conversion = True
         conversion = X2tTesterConversion(conversion.config)
         report = conversion.run(results_path=True) if direction else conversion.from_extension_json()
