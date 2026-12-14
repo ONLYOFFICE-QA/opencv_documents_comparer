@@ -852,5 +852,19 @@
       "tdf111974.xlsm",
       "conv_1247706424_1025.xlsm"
     ]
+  },
+  "85920": {
+    "link": "85920",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "odt-docx"
+    ],
+    "files": [
+      "fdo87448.odt"
+    ]
   }
 }
