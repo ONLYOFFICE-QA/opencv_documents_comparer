@@ -866,5 +866,21 @@
     "files": [
       "fdo87448.odt"
     ]
+  },
+  "86102": {
+    "link": "86102",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "xls-xlsx"
+    ],
+    "files": [
+      "000034.xls",
+      "000043.xls",
+      "000055.xls"
+    ]
   }
 }
