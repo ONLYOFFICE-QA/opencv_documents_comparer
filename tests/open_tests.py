@@ -3,6 +3,7 @@ from datetime import datetime
 from os.path import basename, dirname, join
 from time import sleep
 
+import psutil
 from host_tools.utils import Str
 from rich import print
 
@@ -139,15 +140,16 @@ class OpenTests:
         return file_paths
 
     @staticmethod
-    def _restart_editor(document_type: Document, timeout: int | float = 1) -> None:
+    def _restart_editor(document_type: Document, timeout: int | float = 10) -> None:
         """
-        Kills the editor processes so that the next file opens in a new instance.
+        Kills the editor processes and waits until they exit, so that the next file opens in a new instance.
         :param document_type: Document whose editor is killed.
-        :param timeout: Seconds to wait after the kill for the processes to exit.
+        :param timeout: Maximum seconds to wait for the processes to exit.
         :return: None
         """
-        Process.terminate(document_type.editor.process_names)
-        sleep(timeout)
+        names = document_type.editor.process_names
+        Process.terminate(names)
+        psutil.wait_procs([p for p in psutil.process_iter(['name']) if p.info['name'] in names], timeout=timeout)
 
     def _prepare_test(self):
         Dir.delete(self.tmp_dir, clear_dir=True, stdout=False, stderr=False)
