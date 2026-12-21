@@ -469,20 +469,6 @@
       "Writer bug #2.odt"
     ]
   },
-  "74491": {
-    "link": "74491",
-    "description": "",
-    "mode": [
-      "Default",
-      "t-format"
-    ],
-    "directions": [
-      "odt-docx"
-    ],
-    "files": [
-      "ApproxCircleInfo (3).odt"
-    ]
-  },
   "6": {
     "link": "",
     "description": "The source file is corrupted",
@@ -495,24 +481,6 @@
     ],
     "files": [
       "3632795142.doc"
-    ]
-  },
-  "84094": {
-    "link": "84094",
-    "description": "",
-    "mode": [
-      "Default",
-      "t-format"
-    ],
-    "directions": [
-      "xlsx-xls"
-    ],
-    "files": [
-      "-5.08.2013_1.xlsx",
-      "21.xlsx",
-      "3SHOPS-2-.xlsx",
-      "_-___14-1-.xlsx",
-      "Editor (2).xlsx"
     ]
   },
   "84099": {
@@ -556,20 +524,6 @@
       "tel_sprav_18.10.2013.ods",
       "ValorPorExtenso.ods",
       "ValorPorExtensoTeste.ods"
-    ]
-  },
-  "85397": {
-    "link": "85397",
-    "description": "",
-    "mode": [
-      "Default",
-      "t-format"
-    ],
-    "directions": [
-      "xlsb-xlsx"
-    ],
-    "files": [
-      "universal-content.xlsb"
     ]
   },
   "85610": {
@@ -619,20 +573,6 @@
     ],
     "files": [
       "SmartArt.odg"
-    ]
-  },
-  "85699": {
-    "link": "85699",
-    "description": "",
-    "mode": [
-      "Default",
-      "t-format"
-    ],
-    "directions": [
-      "ods-xls"
-    ],
-    "files": [
-      "controle de saidas estoque.ods"
     ]
   },
   "85731": {
@@ -746,35 +686,6 @@
     ],
     "files": [
       "tdf157482.odt"
-    ]
-  },
-  "85751": {
-    "link": "85751",
-    "description": "",
-    "mode": [
-      "Default",
-      "t-format"
-    ],
-    "directions": [
-      "xlsx-xls"
-    ],
-    "files": [
-      "20.03.2016-20.04.2016_detalizaciya_9063493071.xlsx",
-      "conv_4RXcgUgM_dcZGoe1Vmk__.xlsx"
-    ]
-  },
-  "85754": {
-    "link": "85754",
-    "description": "",
-    "mode": [
-      "Default",
-      "t-format"
-    ],
-    "directions": [
-      "xlsb-xlsx"
-    ],
-    "files": [
-      "Планировщик_АПРЕЛЬ (1).xlsb"
     ]
   },
   "85935": {
