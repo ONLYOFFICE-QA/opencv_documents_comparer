@@ -112,6 +112,7 @@
     "files": [
       "00_finansovaja_model_Retail_Top-Down_PL_SF_CF_BS_OutS_0.xlsx",
       "ZAPOLNYaT_ETO_PTR_Polina_1-8_1.xlsx",
+      "rank_prf-09.xlsx",
       "rank_prf-09.xlsb",
       "rank_prf-09.xlst",
       "LSkE4YkIsFM2kI554ou_NeuMcDu8XOQGOTb7xXFvmD4_.pptx",
@@ -442,30 +443,6 @@
     ],
     "files": [
       "tdf124525.xlsx"
-    ]
-  },
-  "66397": {
-    "link": "66397",
-    "description": "",
-    "os": [],
-    "directions": [
-      "xlsb-jpg",
-      "xlsb-png",
-      "xlsb-pdf"
-    ],
-    "files": [
-      "huge_sheet.xlsb"
-    ]
-  },
-  "12": {
-    "link": "",
-    "description": "X2T_MEMORY_LIMIT=\"6GiB\"; xlsb=>xls (new in 10.0) exceeds the default 4GiB limit (std::bad_alloc, exit 134 on Linux), passes with raised limits (10.0.5.9, peak VmData 5.7 GiB on 10.0.3.60)",
-    "os": [],
-    "directions": [
-      "xlsb-xls"
-    ],
-    "files": [
-      "huge_sheet.xlsb"
     ]
   }
 }
