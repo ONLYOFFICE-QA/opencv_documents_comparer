@@ -850,5 +850,19 @@
     "files": [
       "suppress-non-numerical.docx"
     ]
+  },
+  "86350": {
+    "link": "86350",
+    "description": "",
+    "mode": [
+      "Default",
+      "t-format"
+    ],
+    "directions": [
+      "xlsx-xls"
+    ],
+    "files": [
+      "-1-1-1.xlsx"
+    ]
   }
 }
