@@ -23,6 +23,12 @@
     "status": "WARNING",
     "message": "Failure report"
   },
+  "Crash report": {
+    "class_name": "",
+    "window_text": "Crash Report",
+    "status": "WARNING",
+    "message": "Crash report"
+  },
   "Warning": {
     "class_name": "SALSUBFRAME",
     "window_text": "Warning",

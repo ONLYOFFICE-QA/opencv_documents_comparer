@@ -29,6 +29,9 @@ class LibreEvents(Events):
                 LibreMacroses.close_recovery_window()
             case "Failure report":
                 pg.press('esc', interval=0.5)
+            case "Crash report":
+                # WM_CLOSE = "Do Not Send"; LibreOffice does not load the document until this window is closed.
+                Window.close(hwnd) if hwnd else print(f"[red] can't close the window HWND: {hwnd}")
             case "Warning":
                 pg.press('enter', interval=0.5)
 

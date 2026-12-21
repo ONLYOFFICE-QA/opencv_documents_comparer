@@ -3,6 +3,7 @@ from datetime import datetime
 from os.path import basename, dirname, join
 from time import sleep
 
+import psutil
 from host_tools.utils import Str
 from rich import print
 
@@ -54,8 +55,16 @@ class OpenTests:
         hwnd = document_type.open(tmp_file)
 
         if not isinstance(hwnd, int):
+            # A hung editor without a window survives close() and fails every next file: restart it, try once more.
+            self._restart_editor(document_type)
+            document_type.delete(dirname(tmp_file))  # a fresh copy: the killed LibreOffice leaves a lock file
+            tmp_file = File.make_tmp(file_path, File.unique_name(self.tmp_dir))
+            hwnd = document_type.open(tmp_file)
+
+        if not isinstance(hwnd, int):
             self.report.write(file_path, f"{hwnd}")
             document_type.close()
+            self._restart_editor(document_type)
             return document_type.delete(tmp_file)
 
         Window.set_size(hwnd, 0, 0, 900, 800) if self.count == 1 else ...
@@ -129,6 +138,18 @@ class OpenTests:
             tested_files = self.report.tested_files()
             return [path for path in file_paths if join(basename(dirname(path)), basename(path)) not in tested_files]
         return file_paths
+
+    @staticmethod
+    def _restart_editor(document_type: Document, timeout: int | float = 10) -> None:
+        """
+        Kills the editor processes and waits until they exit, so that the next file opens in a new instance.
+        :param document_type: Document whose editor is killed.
+        :param timeout: Maximum seconds to wait for the processes to exit.
+        :return: None
+        """
+        names = document_type.editor.process_names
+        Process.terminate(names)
+        psutil.wait_procs([p for p in psutil.process_iter(['name']) if p.info['name'] in names], timeout=timeout)
 
     def _prepare_test(self):
         Dir.delete(self.tmp_dir, clear_dir=True, stdout=False, stderr=False)
