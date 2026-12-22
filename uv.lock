@@ -439,7 +439,7 @@ wheels = [
 [[package]]
 name = "host-tools"
 version = "2.5"
-source = { git = "https://github.com/l8556/host_tools.git?branch=master#ab2b8f7c5d28c6e3d26404bb241f5e4806ddd190" }
+source = { git = "https://github.com/l8556/host_tools.git?branch=master#2bb8094df6bc2b7c01dbceae558998b84129c381" }
 dependencies = [
     { name = "distro" },
     { name = "py7zr" },
@@ -1475,7 +1475,7 @@ wheels = [
 [[package]]
 name = "s3wrapper"
 version = "0.1.0"
-source = { git = "https://github.com/l8556/S3Wrapper.git?branch=master#c09ba53b806e539f4ff981ccfcb5d82839001284" }
+source = { git = "https://github.com/l8556/S3Wrapper.git?branch=master#d192b73fc283073c862c23f023df6f31f96c9d75" }
 dependencies = [
     { name = "boto3" },
     { name = "rich" },
@@ -1622,7 +1622,7 @@ wheels = [
 [[package]]
 name = "telegram"
 version = "3.0.0"
-source = { git = "https://github.com/l8556/TelegramApi.git?branch=master#ed6dd9b728513047d03855c46a495438cc91e66e" }
+source = { git = "https://github.com/l8556/TelegramApi.git?branch=master#4fe53f4c84f44df85dd2fc9d7609f4424b3cf5e1" }
 dependencies = [
     { name = "requests" },
     { name = "rich" },
