@@ -39,7 +39,7 @@ class OpenerReport:
 
 
     def handler(self, tg_msg: bool | str = False) -> None:
-        df = Report.read(self.path)
+        df = Report.read(self.path, dtype=str)  # a column with only numbers is read as int and never equals '0'
         df_errors = df[(df.Exit_code != '0') | (df.Bug_info != '0')]
         error_files = [file for file in df[(df.Exit_code != '0') & (df.Bug_info == '0')].File_name]
 
@@ -93,6 +93,8 @@ class OpenerReport:
 
     @staticmethod
     def _get_source_file_name(file_name: str, direction: str) -> str:
+        if not direction:  # open-test --path: any folder, its name has no direction
+            return file_name
         source_extension = f".{direction.split('-')[0].lstrip('.')}"
         converted_extension = splitext(file_name)[1]
         return file_name.replace(converted_extension, source_extension) if converted_extension else file_name

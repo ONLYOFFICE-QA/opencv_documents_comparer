@@ -87,7 +87,7 @@ class X2ttesterReport(Report):
         print(
             f"[bold red]\n{'-' * 90}\n{df,}\n{'-' * 90}\n"
             f"Files with errors:\n{errors}\n"
-            f"[bold green]\n{'-' * 90}\nNum passed files:\n{len(passed_num)}\n\n"
+            f"[bold green]\n{'-' * 90}\nNum passed files:\n{passed_num}\n\n"
             f"[cyan]\n{'-' * 90}\nReport path: {report_path}\n{'-' * 90}\n"
         )
 
@@ -102,10 +102,11 @@ class X2ttesterReport(Report):
         df.rename(columns=self.__columns_names, inplace=True)
         df = df.drop(columns=['Log', 'Input_size', 'Output_file'])
         df.insert(df.columns.get_loc('Direction') + 1, 'BugInfo', df.apply(self._bug_info, axis=1))
-        df = df[~df['Input_file'].str.contains('Time: ')]
+        df = df[~df['Input_file'].str.contains('Time: ')].reset_index(drop=True)
 
         errors_list = self._errors_list(df)
-        passed_num = f"{len([file for file in df[df.Output_size != 0.0].Input_file.unique()])}"
+        # An errorsOnly report has no passed conversions to count.
+        passed_num = 'unknown' if self.config.errors_only else df[df.Output_size != 0.0].Input_file.nunique()
 
         # With errors_only disabled x2ttester reports every conversion: keep only failures in the errors report
         # and send all rows as a separate compressed full report.
@@ -119,7 +120,8 @@ class X2ttesterReport(Report):
             full_report = self._full_report(df, report_name)
 
         self._add_to_end(errors_df, 'BugInfo', f"Errors: {errors_list}")
-        self._add_to_end(errors_df, 'BugInfo', f"Passed: {passed_num}")
+        if not self.config.errors_only:
+            self._add_to_end(errors_df, 'BugInfo', f"Passed: {passed_num}")
 
         processed_report = self.save_csv(errors_df, f"{report_name}.csv")
         self._print_results(errors_df, errors_list, passed_num, report_path)

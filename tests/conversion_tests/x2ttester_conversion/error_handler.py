@@ -1,46 +1,83 @@
 import pandas as pd
 from rich import print
+
+from frameworks.report import Report
 from .x2ttester_conversion import X2tTesterConversion
+
 
 class ErrorHandler:
     check_exit_codes = ['88', '88.0']
+    result_columns = ['Output size', 'Exit code', 'Log']
+    max_rechecks = 6
 
     def __init__(self, conversion: X2tTesterConversion, report: str):
         self.conversion = conversion
         self.report = report
 
-    def handle_errors(self):
-        delete_88_files_list = self.get_errors88_files(self.conversion.report.read(self.report))
-        print(f"[magenta]|INFO| Files with Exit_code 88 to check: {delete_88_files_list}")
+    def handle_errors(self) -> None:
+        """
+        Rechecks conversions with exit code 88 and replaces only their rows in the report with the new results.
+        """
+        if self.conversion.config.trough_conversion:
+            # The report has names of intermediate files (a.doct), x2ttester does not find them in the input folder.
+            print("[magenta]|INFO| Exit_code 88 is not rechecked in t-format mode")
+            return
 
-        if delete_88_files_list:
-            cheked_files_list = self.check_errors88_files(delete_88_files_list)
-            delete_88_files_list = [file for file in delete_88_files_list if file not in cheked_files_list]
+        df = Report.read(self.report, dtype=str)
+        for _ in range(self.max_rechecks):
+            files = self._files_with_error88(df)
+            print(f"[magenta]|INFO| Files with Exit_code 88 to check: {files}")
+            if not files:
+                return
+            recheck = self._read_recheck(self.conversion.from_files_list(files))
+            if recheck is not None:
+                df = self._apply_recheck(df, recheck)
+                df.to_csv(self.report, sep='\t', index=False)
 
-        print(f"[bold cyan]|INFO| Files with Exit_code 88 to delete from report: {delete_88_files_list}")
-        # Remove files with Exit_code 88 from the main report if they remain after rechecks
-        if delete_88_files_list:
-            main_report_df = self.conversion.report.read(self.report)
-            main_report_df = main_report_df[~main_report_df['Input file'].isin(delete_88_files_list)]
-            main_report_df.to_csv(self.report, sep='\t', index=False)
+        print(f"[red]|WARNING| Files with Exit_code 88 after all rechecks: {self._files_with_error88(df)}")
 
-    def check_errors88_files(self, delete_88_files_list):
-        report2 = self.conversion.from_files_list(delete_88_files_list)
-        for _ in range(5):
-            cheked_files_list = self.get_errors88_files(self.conversion.report.read(report2))
-            print(f"[yellow]Checked files with Exit_code 88: {cheked_files_list}")
-            if not cheked_files_list:
-                print(f"[red]Checked files with Exit_code 88 is empty")
-                return cheked_files_list
-            report2 = self.conversion.from_files_list(cheked_files_list)
+    @staticmethod
+    def _read_recheck(report: str) -> pd.DataFrame | None:
+        """
+        Reads the report of a recheck.
 
-        return self.get_errors88_files(self.conversion.report.read(report2))
+        :param report: Path to the x2ttester report.
+        :return: DataFrame with the report, None if x2ttester was interrupted.
+        """
+        try:
+            df = Report.read(report, dtype=str)
+            if df['Input file'].str.startswith('Time: ').any():  # x2ttester writes this row at the very end
+                return df
+        except ValueError:  # an empty or cut file
+            pass
+        print(f"[red]|WARNING| The recheck was interrupted, its report is ignored: {report}")
+        return None
 
-    def get_errors88_files(self, df: pd.DataFrame):
-        _df = df
-        _df['Exit code'] = _df['Exit code'].astype(str)
-        # Print all unique exit codes
-        print("[yellow]Unique exit codes:", _df['Exit code'].unique())
-        # Filter for exit codes '88' and '88.0'
-        _df = _df[_df['Exit code'].isin(self.check_exit_codes)]
-        return _df['Input file'].tolist()
+    def _apply_recheck(self, df: pd.DataFrame, recheck: pd.DataFrame) -> pd.DataFrame:
+        """
+        Puts the results of the recheck into the rows with exit code 88. The order of the rows and their Time stay:
+        Time is counted from the start of the file, durations are computed from the previous row.
+
+        :param df: Main x2ttester report.
+        :param recheck: Finished x2ttester report of the recheck.
+        :return: Main report with the new results.
+        """
+        results = recheck.set_index(self._conversions(recheck))[self.result_columns]
+        results = results[~results.index.duplicated()]
+        conversions = self._conversions(df)
+        error88 = self._is_error88(df)
+        rechecked = error88 & conversions.isin(results.index)
+        df.loc[rechecked, self.result_columns] = results.loc[conversions[rechecked]].to_numpy()
+
+        # An errorsOnly report omits a conversion because it passed.
+        return df[~error88 | rechecked] if self.conversion.config.errors_only else df
+
+    def _is_error88(self, df: pd.DataFrame) -> pd.Series:
+        return df['Exit code'].isin(self.check_exit_codes)
+
+    def _files_with_error88(self, df: pd.DataFrame) -> list:
+        return df[self._is_error88(df)]['Input file'].unique().tolist()
+
+    @staticmethod
+    def _conversions(df: pd.DataFrame) -> pd.Series:
+        return df['Input file'] + '\t' + df['Direction']
