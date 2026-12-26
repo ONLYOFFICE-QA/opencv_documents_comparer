@@ -444,5 +444,18 @@
     "files": [
       "tdf124525.xlsx"
     ]
+  },
+  "86614": {
+    "link": "86614",
+    "description": "",
+    "os": [],
+    "directions": [
+      "pptx-png",
+      "pptx-jpg",
+      "pptx-pdf"
+    ],
+    "files": [
+      "Bangkok_24okt2010_anMynda.pptx"
+    ]
   }
 }
