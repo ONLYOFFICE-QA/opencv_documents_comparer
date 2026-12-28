@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-Raw x2ttester reports cleanup: the real conversion_test / make_files tasks run with a fake x2ttester,
-S3 and Telegram; checks that Telegram gets the reports before the cleanup, that the reports stay in
-reports/<ver>/conversion/<os>, and that only the run's tmp reports folder is deleted.
+Conversion reports: the real conversion_test / make_files tasks run with a fake x2ttester, S3 and Telegram;
+checks that Telegram gets the reports before the cleanup, that the reports stay in reports/<ver>/conversion/<os>,
+that only the run's tmp reports folder is deleted, and that no conversion is lost from the reports.
 """
+import csv
 import os
 import sys
 import time
@@ -27,11 +28,21 @@ from tests.conversion_tests.x2ttester_conversion.x2ttester_test_config import X2
 
 VERSION = '10.0.5.40'
 HEADER = 'Input file\tOutput file\tDirection\tTime\tInput size\tOutput size\tExit code\tLog\n'
-ROWS = {
-    'errors': [('a.docx', 0, '89'), ('b.docx', 5, '0')],
-    'exit88': [('a.docx', 0, '88'), ('c.docx', 0, '89')],
-    'exit88_recheck': [('a.docx', 5, '0')],
-}
+TIME = 'Time: 1.0\n'  # the last line of a finished x2ttester report
+
+
+def rows(*conversions) -> str:
+    """
+    :param conversions: 'file direction exit_code' strings.
+    :return: Rows of an x2ttester report.
+    """
+    result = ''
+    for time_, (name, direction, code) in enumerate(map(str.split, conversions), start=1):
+        result += f"{name}\tout\t{direction}\t{time_}\t10\t{5 if code == '0' else 0}\t{code}\t<xml/>\n"
+    return result
+
+
+ERRORS = rows('a.docx docx-pdf 89', 'b.docx docx-pdf 0') + TIME
 
 
 class Stand:
@@ -40,7 +51,7 @@ class Stand:
         self.reports = join(root, 'reports')
         self.tmp_reports = join(self.reports, 'tmp_reports')
         self.final = join(self.reports, '10.0.5', 'conversion', HostInfo().os)
-        self.mode = 'errors'
+        self.reports_text = []  # content of the next x2ttester reports, None - no report; ERRORS when it is over
         self.tg_fail = False
         self.sent = []  # one {file name: content read at send time} per media group
         self.messages = []
@@ -55,6 +66,14 @@ class Stand:
     def read_final(self, name: str) -> bytes:
         with open(join(self.final, name), 'rb') as file:
             return file.read()
+
+    def read_rows(self, name: str) -> list:
+        with open(join(self.final, name), encoding='utf-8', newline='') as file:
+            return list(csv.DictReader(file, delimiter='\t'))
+
+    def processed(self) -> list:
+        name, = [name for name in self.final_files() if '_full.' not in name]
+        return self.read_rows(name)
 
     # Telegram
     def send_media_group(self, paths: list, caption: str = None):
@@ -98,14 +117,13 @@ def stand(tmp_path, monkeypatch):
     def fake_conversion(x2ttester, input_format=None, output_format=None, listxml_path=None):
         report_path = x2ttester.xml.config.report_path
         assert isdir(dirname(report_path)), f"x2ttester got a report path in a missing folder: {report_path}"
-        if stand.mode == 'none':
+        text = stand.reports_text.pop(0) if stand.reports_text else ERRORS
+        if text is None:
             return
-        mode = f"{stand.mode}_recheck" if listxml_path and stand.mode == 'exit88' else stand.mode
-        rows = ''.join(f"{name}\tout\tdocx-pdf\t1.0\t10\t{size}\t{code}\t<xml/>\n" for name, size, code in ROWS[mode])
         path = f"{splitext(report_path)[0]}_{next(numbers)}.csv"  # x2ttester adds a timestamp to the name
         time.sleep(0.01)  # File.last_modified picks the newest report by ctime
         with open(path, 'w', encoding='utf-8') as file:
-            file.write(f"{HEADER}{rows}Time: 1.0\n")
+            file.write(HEADER + text)
         stand.raw.append(path)
 
     monkeypatch.setattr(StaticData, 'reports_dir', classmethod(lambda cls: stand.reports))
@@ -157,27 +175,58 @@ def test_full_mode_reports_sent_kept_and_tmp_cleaned(stand):
     assert b'b.docx' in stand.read_final(full_csv) and b'b.docx' not in stand.read_final(processed)
 
 
-def test_missing_report_with_check_error_is_reported(stand, monkeypatch):
-    stand.mode = 'none'
-    monkeypatch.setattr(tasks, 'HostInfo', lambda: SimpleNamespace(is_windows=True))
+def test_missing_report_is_reported(stand):
+    stand.reports_text = [None]
 
-    tasks.conversion_test.body(None, telegram=True, check_error=True)
+    tasks.conversion_test.body(None, telegram=True)
 
     assert stand.messages == ['Report not exists, report value = None']
     assert stand.sent == [] and stand.final_files() == [] and stand.tmp_entries() == []
 
 
-def test_exit88_recheck_uses_the_main_report(stand, monkeypatch):
-    stand.mode = 'exit88'
-    monkeypatch.setattr(tasks, 'HostInfo', lambda: SimpleNamespace(is_windows=True))
+def conversions(report: list) -> list:
+    """
+    :param report: Rows of a processed report.
+    :return: 'file direction exit_code' of every conversion without the summary rows.
+    """
+    return sorted(f"{row['Input_file']} {row['Direction']} {row['Exit_code'].removesuffix('.0')}"
+                  for row in report if row['Input_file'])
 
-    tasks.conversion_test.body(None, check_error=True, errors_only=True)
 
-    assert len(stand.raw) == 2 and dirname(stand.raw[0]) == dirname(stand.raw[1]), 'recheck reports in the run folder'
-    assert stand.tmp_entries() == []
-    processed, _ = stand.final_files()
-    assert b'c.docx' in stand.read_final(processed)
-    assert b'a.docx' not in stand.read_final(processed), 'a file that passed the recheck is removed from the report'
+@pytest.mark.parametrize('errors_only', [True, False])
+def test_exit88_stays_in_the_report(stand, errors_only):
+    main = ['a.docx docx-odt 0', 'a.docx docx-pdf 88', 'a.docx docx-rtf 89', 'b.docx docx-pdf 0']
+    reported = [row for row in main if not (errors_only and row.endswith(' 0'))]
+    stand.reports_text = [rows(*reported) + TIME]
+
+    tasks.conversion_test.body(None, check_error=True, errors_only=errors_only)
+
+    assert len(stand.raw) == 1, 'no recheck'
+    assert conversions(stand.processed()) == ['a.docx docx-pdf 88', 'a.docx docx-rtf 89']
+    summary = ["Errors: ['a.docx']"] + ([] if errors_only else ['Passed: 2'])
+    assert [row['BugInfo'] for row in stand.processed()] == ['0', '0', *summary]
+    if not errors_only:
+        full, = [name for name in stand.final_files() if name.endswith('_full.csv')]
+        assert conversions(stand.read_rows(full)) == main
+
+
+def test_merged_report_keeps_bug_info_of_every_conversion(stand):
+    # More rows than directions: otherwise the summary row gets the free index of a removed 'Time:' row.
+    stand.reports_text = [rows(*[f'{i}.docx docx-pdf 89' for i in range(20)]) + TIME] * 20
+
+    tasks.make_files.body(None)
+
+    bug_info = [row['BugInfo'] for row in stand.processed()]
+    assert bug_info[:-1] == ['0'] * 20 * len(stand.raw)
+    assert bug_info[-1].startswith("Errors: ['0.docx', ")
+
+
+def test_run_without_errors(stand):
+    stand.reports_text = [TIME]
+
+    tasks.conversion_test.body(None, telegram=True, errors_only=True)
+
+    assert conversions(stand.processed()) == [] and len(stand.sent) == 1
 
 
 @pytest.mark.parametrize('direction', ['docx-pdf', None], ids=['direction', 'extension_json'])
