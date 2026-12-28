@@ -13,7 +13,6 @@ from datetime import datetime, timedelta
 from itertools import count
 from os.path import basename, dirname, exists, isdir, join, splitext
 from types import SimpleNamespace
-from xml.etree import ElementTree
 
 import pytest
 
@@ -57,7 +56,6 @@ class Stand:
         self.sent = []  # one {file name: content read at send time} per media group
         self.messages = []
         self.raw = []  # raw reports written by the fake x2ttester
-        self.checked_files = []  # files list of every x2ttester run
 
     def final_files(self) -> list:
         return sorted(os.listdir(self.final)) if isdir(self.final) else []
@@ -119,15 +117,13 @@ def stand(tmp_path, monkeypatch):
     def fake_conversion(x2ttester, input_format=None, output_format=None, listxml_path=None):
         report_path = x2ttester.xml.config.report_path
         assert isdir(dirname(report_path)), f"x2ttester got a report path in a missing folder: {report_path}"
-        stand.checked_files.append([node.text for node in ElementTree.parse(listxml_path).iter('file_name')]
-                                   if listxml_path else None)
         text = stand.reports_text.pop(0) if stand.reports_text else ERRORS
         if text is None:
             return
         path = f"{splitext(report_path)[0]}_{next(numbers)}.csv"  # x2ttester adds a timestamp to the name
         time.sleep(0.01)  # File.last_modified picks the newest report by ctime
         with open(path, 'w', encoding='utf-8') as file:
-            file.write(HEADER + text if text else '')  # a killed x2ttester leaves an empty file
+            file.write(HEADER + text)
         stand.raw.append(path)
 
     monkeypatch.setattr(StaticData, 'reports_dir', classmethod(lambda cls: stand.reports))
@@ -179,19 +175,13 @@ def test_full_mode_reports_sent_kept_and_tmp_cleaned(stand):
     assert b'b.docx' in stand.read_final(full_csv) and b'b.docx' not in stand.read_final(processed)
 
 
-def test_missing_report_with_check_error_is_reported(stand, monkeypatch):
+def test_missing_report_is_reported(stand):
     stand.reports_text = [None]
-    monkeypatch.setattr(tasks, 'HostInfo', lambda: SimpleNamespace(is_windows=True))
 
-    tasks.conversion_test.body(None, telegram=True, check_error=True)
+    tasks.conversion_test.body(None, telegram=True)
 
     assert stand.messages == ['Report not exists, report value = None']
     assert stand.sent == [] and stand.final_files() == [] and stand.tmp_entries() == []
-
-
-@pytest.fixture
-def windows(monkeypatch):
-    monkeypatch.setattr(tasks, 'HostInfo', lambda: SimpleNamespace(is_windows=True))
 
 
 def conversions(report: list) -> list:
@@ -203,63 +193,21 @@ def conversions(report: list) -> list:
                   for row in report if row['Input_file'])
 
 
-def test_exit88_recheck_uses_the_main_report(stand, windows):
-    stand.reports_text = [rows('a.docx docx-pdf 88', 'c.docx docx-pdf 89') + TIME, TIME]
+@pytest.mark.parametrize('errors_only', [True, False])
+def test_exit88_stays_in_the_report(stand, errors_only):
+    main = ['a.docx docx-odt 0', 'a.docx docx-pdf 88', 'a.docx docx-rtf 89', 'b.docx docx-pdf 0']
+    reported = [row for row in main if not (errors_only and row.endswith(' 0'))]
+    stand.reports_text = [rows(*reported) + TIME]
 
-    tasks.conversion_test.body(None, check_error=True, errors_only=True)
+    tasks.conversion_test.body(None, check_error=True, errors_only=errors_only)
 
-    assert len(stand.raw) == 2 and dirname(stand.raw[0]) == dirname(stand.raw[1]), 'recheck reports in the run folder'
-    assert stand.tmp_entries() == []
-    assert conversions(stand.processed()) == ['c.docx docx-pdf 89'], 'a file that passed the recheck is removed'
-
-
-@pytest.mark.parametrize('rechecks, expected', [
-    ([rows('a.docx docx-odt 89') + TIME], ['a.docx docx-odt 89']),
-    ([rows('a.docx docx-pdf 89', 'a.docx docx-odt 89') + TIME], ['a.docx docx-odt 89', 'a.docx docx-pdf 89']),
-    ([rows('a.docx docx-pdf 88') + TIME, rows('a.docx docx-pdf TIMEOUT') + TIME],
-     ['a.docx docx-odt 89', 'a.docx docx-pdf TIMEOUT']),
-    ([rows('a.docx docx-pdf 88') + TIME] * 6, ['a.docx docx-odt 89', 'a.docx docx-pdf 88']),
-    ([rows('a.docx docx-odt 89')] * 6, ['a.docx docx-odt 89', 'a.docx docx-pdf 88']),
-    ([''] * 6, ['a.docx docx-odt 89', 'a.docx docx-pdf 88']),
-    ([None] * 6, ['a.docx docx-odt 89', 'a.docx docx-pdf 88']),
-], ids=['passed', 'other_code', 'second_recheck', 'always_88', 'interrupted_recheck', 'killed_recheck', 'no_recheck_report'])
-def test_exit88_recheck_changes_only_rows_with_88(stand, windows, rechecks, expected):
-    stand.reports_text = [rows('a.docx docx-pdf 88', 'a.docx docx-odt 89', 'b.docx docx-pdf 80') + TIME, *rechecks]
-
-    tasks.conversion_test.body(None, telegram=True, check_error=True, errors_only=True)
-
-    assert stand.checked_files == [None] + [['a.docx']] * len(rechecks)
-    assert conversions(stand.processed()) == sorted(expected + ['b.docx docx-pdf 80'])
-
-
-def test_exit88_recheck_keeps_passed_conversions_in_the_full_report(stand, windows):
-    main = ['a.docx docx-odt 0', 'a.docx docx-pdf 88', 'b.docx docx-pdf 0', 'c.docx docx-pdf 89']
-    stand.reports_text = [rows(*main) + TIME, rows('a.docx docx-pdf 0', 'a.docx docx-odt 0') + TIME]
-
-    tasks.conversion_test.body(None, check_error=True, errors_only=False)
-
-    full, = [name for name in stand.final_files() if name.endswith('_full.csv')]
-    assert conversions(stand.read_rows(full)) == [row.replace('88', '0') for row in main]
-    assert conversions(stand.processed()) == ['c.docx docx-pdf 89']
-    assert [row['BugInfo'] for row in stand.processed()] == ['0', "Errors: ['c.docx']", 'Passed: 2']
-    order = [(row['Input_file'], row['Direction'], row['Time']) for row in stand.read_rows(full)]
-    assert order == [(*row.split()[:2], f'{time_}.0') for time_, row in enumerate(main, start=1)], 'durations depend on it'
-
-
-def test_exit88_absent_from_the_full_recheck_report_stays(stand, windows):
-    stand.reports_text = [rows('a.docx docx-pdf 88', 'b.docx docx-pdf 0') + TIME] + [TIME] * 6
-
-    tasks.conversion_test.body(None, check_error=True, errors_only=False)
-
-    assert conversions(stand.processed()) == ['a.docx docx-pdf 88']
-
-
-def test_exit88_of_intermediate_files_stays_in_the_t_format_report(stand, windows):
-    stand.reports_text = [rows('a.doct doct-pdf 88') + TIME, TIME]
-
-    tasks.conversion_test.body(None, check_error=True, errors_only=True, t_format=True)
-
-    assert conversions(stand.processed()) == ['a.doct doct-pdf 88']
+    assert len(stand.raw) == 1, 'no recheck'
+    assert conversions(stand.processed()) == ['a.docx docx-pdf 88', 'a.docx docx-rtf 89']
+    summary = ["Errors: ['a.docx']"] + ([] if errors_only else ['Passed: 2'])
+    assert [row['BugInfo'] for row in stand.processed()] == ['0', '0', *summary]
+    if not errors_only:
+        full, = [name for name in stand.final_files() if name.endswith('_full.csv')]
+        assert conversions(stand.read_rows(full)) == main
 
 
 def test_merged_report_keeps_bug_info_of_every_conversion(stand):

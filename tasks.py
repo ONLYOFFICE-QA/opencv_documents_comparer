@@ -15,7 +15,7 @@ from frameworks.editors.onlyoffice import Core, X2t
 from telegram import Telegram
 
 from frameworks.s3 import S3Downloader, S3Uploader
-from tests import X2tTesterConversion, X2ttesterTestConfig, ErrorHandler
+from tests import X2tTesterConversion, X2ttesterTestConfig
 
 if HostInfo().os == 'windows':
     from tests import CompareTest, OpenTests
@@ -50,6 +50,7 @@ def conversion_test(
     """
     :param errors_only: x2ttester reports only failed conversions (default from config.errors_only).
     --no-errors-only reports every conversion: the full report (all rows with time) is sent zipped.
+    :param check_error: does nothing, kept because VBox_tests_runner still passes --check-error.
     """
     download_core(c, version=version)
     conversion = X2tTesterConversion(
@@ -85,10 +86,6 @@ def conversion_test(
         conversion.delete_tmp_reports()
         print(f"[red]|WARNING| Report not exists, report value = {report}")
         return Telegram().send_message(f"Report not exists, report value = {report}")
-
-    if check_error and HostInfo().is_windows:
-        _error_handler = ErrorHandler(conversion, report)
-        _error_handler.handle_errors()
 
     execution_time = f"{((time.perf_counter() - start_time) / 60):.02f}"
 
