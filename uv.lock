@@ -439,7 +439,7 @@ wheels = [
 [[package]]
 name = "host-tools"
 version = "2.5"
-source = { git = "https://github.com/l8556/host_tools.git?branch=master#6a5241967fb608a93f9d2af31bfaed2e9e75206e" }
+source = { git = "https://github.com/l8556/host_tools.git?branch=master#40a770c59475595711d651e27f6e2e62f6250e36" }
 dependencies = [
     { name = "distro" },
     { name = "py7zr" },
